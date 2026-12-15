@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swift Care - Patient Sign Up</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e6f4f1 0%, #f4f9fc 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .signup-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 420px;
+      padding: 36px 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 45, 75, 0.08);
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      background-color: #e63946;
+      color: #ffffff;
+      font-size: 26px;
+      font-weight: bold;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .brand h1 {
+      font-size: 24px;
+      color: #1d3557;
+    }
+
+    .brand p {
+      font-size: 14px;
+      color: #6c757d;
+      margin-top: 4px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1d3557;
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #dce1e7;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #1d3557;
+    }
+
+    .btn-signup {
+      width: 100%;
+      padding: 13px;
+      margin-top: 6px;
+      background-color: #e63946;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-signup:hover {
+      background-color: #d62839;
+    }
+
+    .message {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      text-align: center;
+      display: none;
+    }
+
+    .message.error {
+      background-color: #fdecea;
+      color: #b71c1c;
+      display: block;
+    }
+
+    .message.success {
+      background-color: #e8f5e9;
+      color: #1b5e20;
+      display: block;
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+      color: #6c757d;
+    }
+
+    .login-link a {
+      color: #1d3557;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="signup-card">
+    <div class="brand">
+      <div class="brand-icon">+</div>
+      <h1>Swift Care</h1>
+      <p>Create Your Patient Account</p>
+    </div>
+
+    <form id="signupForm">
+      <div class="form-group">
+        <label for="fullName">Full Name</label>
+        <input
+          type="text"
+          id="fullName"
+          placeholder="e.g. Jane Doe"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="identifier">Email or Phone Number</label>
+        <input
+          type="text"
+          id="identifier"
+          placeholder="e.g. patient@email.com or 0712345678"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="At least 6 characters"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          placeholder="Re-enter your password"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn-signup">Create Account</button>
+      <div id="statusMessage" class="message"></div>
+    </form>
+
+    <div class="login-link">
+      Already have an account? <a href="index.html">Log In</a>
+    </div>
+  </div>
+
+  <script>
+    const signupForm = document.getElementById('signupForm');
+    const statusMessage = document.getElementById('statusMessage');
+
+    signupForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const fullName = document.getElementById('fullName').value.trim();
+      const identifier = document.getElementById('identifier').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const confirmPassword = document.getElementById('confirmPassword').value.trim();
+
+      if (fullName === '' || identifier === '') {
+        statusMessage.className = 'message error';
+        statusMessage.textContent = 'Please fill in your name and email or phone number.';
+        return;
+      }
+
+      if (password.length < 6) {
+        statusMessage.className = 'message error';
+        statusMessage.textContent = 'Password must be at least 6 characters long.';
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        statusMessage.className = 'message error';
+        statusMessage.textContent = 'Passwords do not match. Please try again.';
+        return;
+      }
+
+      statusMessage.className = 'message success';
+      statusMessage.textContent = 'Account created! Redirecting to Patient Login...';
+
+      setTimeout(function () {
+        window.location.href = 'index.html';
+      }, 1500);
+    });
+  </script>
+
+</body>
+</html>
